@@ -1,0 +1,25 @@
+schemaVersion: "1"
+project:
+  name: example-typescript-project
+  description: Example project consuming the Agent Harness Blueprint
+
+core:
+  rules:
+    - core/rules/engineering.md
+  workflows:
+    - core/workflows/feature-delivery.md
+
+gates:
+  required:
+    - id: lint
+      command: npm run lint
+    - id: typecheck
+      command: npm run typecheck
+    - id: test
+      command: npm test
+    - id: build
+      command: npm run build
+
+adapters:
+  # Enable only adapters installed and validated in this project.
+  enabled: []
